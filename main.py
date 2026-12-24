@@ -105,6 +105,9 @@ def draw(variant=0):
     rect(0, 632, W, 14, C("e8cfa0"))          # skirting
     for x in (70, 300, 760, 940):             # wall panelling hints
         rect(x, 60, 6, 520, C("ecd3a4"))
+    # late-afternoon sun patch raking in from the left (drawn before the
+    # picture and clock so they sit in front of the light, not under it)
+    poly([(0, 120), (330, 60), (470, 632), (0, 632)], C("f9e8c4"))
     # crooked picture: it did not survive either
     cx, cy, ang = 168, 205, -0.14
     for sc, col in ((1.0, C("8a5a33")), (0.86, C("fdf3da"))):
@@ -122,9 +125,14 @@ def draw(variant=0):
     ell(855, 175, 54, 54, C("fff6e0"))
     line((855, 175), (855, 138), 8, INK)
     line((855, 175), (888, 192), 8, INK)
+    # the same sun patch continuing across the floorboards
+    poly([(0, 700), (470, 632), (640, 1024), (0, 1024)], C("c2844c"))
     oell(512, 905, 455, 105, C("c75b4a"), ow=5)   # rug
     ell(512, 905, 400, 82, C("d96f58"))
     ell(512, 905, 330, 60, C("c75b4a"))
+    for fx in range(150, 890, 46):            # rug fringe along the near edge
+        fy = 905 + 96 * math.sqrt(max(0.0, 1 - ((fx - 512) / 455) ** 2))
+        line((fx, fy), (fx - 6, fy + 20), 5, C("e8cfa0"))
     # ---- sofa -------------------------------------------------------------
     ell(512, 735, 430, 42, C("8a5527"))       # floor shadow
     rect(128, 268, 768, 330, INK, 58)
@@ -147,6 +155,9 @@ def draw(variant=0):
     good_x = 838 - boom_x + 186
     rect(min(good_x, 500) if boom_x > 512 else 512, 520, 300, 118, INK, 30)
     rect((min(good_x, 500) if boom_x > 512 else 512) + 8, 528, 284, 102, C("5288b3"), 26)
+    gx = min(good_x, 500) if boom_x > 512 else 512
+    for sx in range(gx + 24, gx + 276, 28):   # stitching on the intact cushion,
+        line((sx, 542), (sx + 14, 542), 4, C("eaf3fb"))  # same thread as the scrap
     bx = boom_x
     rect(bx - 158, 512, 316, 132, INK, 30)    # the ruined cushion, front and centre
     rect(bx - 150, 520, 300, 116, C("5288b3"), 26)
@@ -226,6 +237,16 @@ def draw(variant=0):
         ell(x + sgn * 112, 492, 26, 15, C("f6a08a"))        # blush
     rect(x - 88, 566, 176, 30, C("c0392b"), 14)             # collar
     oell(x, 612, 20, 20, C("f4c542"), ow=4)                 # tag
+    # evidence he forgot: a scrap of the cushion fabric snagged on his collar,
+    # its blue matching the ruined cushion, stitching still attached
+    scrap = [(x - 52, 588), (x - 14, 578), (x - 20, 632), (x - 44, 648),
+             (x - 62, 620)]
+    poly([(px + (4 if px < x - 38 else -4), py + 4) for px, py in scrap], INK)
+    poly(scrap, C("5288b3"))
+    for sx, sy in ((-48, 596), (-38, 592), (-28, 589)):   # white stitch dashes
+        line((x + sx, sy), (x + sx + 6, sy - 2), 4, C("eaf3fb"))
+    line((x - 44, 648), (x - 36, 676), 4, C("7fb0d4"))    # dangling thread
+    ell(x - 36, 680, 5, 7, C("7fb0d4"))
     # evidence he forgot: fluff on his head, fluff on his paw
     blob(x + 88, 322, 40, 53)
     blob(x - 96, 905, 30, 59)
