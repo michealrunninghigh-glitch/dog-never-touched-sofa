@@ -7,8 +7,8 @@
 One image, drawn entirely in code: a golden retriever sitting bolt
 upright in front of a sofa whose cushion has plainly exploded —
 stuffing still airborne, a spring escaping, fluff on his head and
-paw, muddy paw prints leading away — wearing a halo, eyes slid
-sideways, pretending he never touched it.
+paw, muddy paw prints leading away — wearing a halo, eyes fled to the far corner, whistling innocently
+with a torn cushion chunk at his feet, pretending he never touched it.
 
 `main.py` is a pure-standard-library raster cartoon: supersampled
 scanline shapes (ellipses, rounded rects, polygons, arcs) downsampled
